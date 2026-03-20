@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta tags OBRIGATÓRIAS para o WhatsApp e Redes Sociais -->
+    <title>Protocolo de Desromantização | Pronto-Socorro da Madrugada</title>
+    <meta name="description" content="Faça este teste rápido para forçar seu cérebro a confrontar a realidade e quebrar a ilusão afetiva em 1 minuto.">
+    
+    <meta property="og:title" content="Pronto-Socorro da Madrugada">
+    <meta property="og:description" content="Sua mente está tentando te enganar com memórias filtradas. Faça o teste e traga a lucidez de volta.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Protocolo de Desromantização">
+    
+    <!-- O WhatsApp exige uma imagem. Coloquei uma abstrata premium temporária. -->
+    <!-- Para usar a sua própria, troque o link abaixo por um link JPG/PNG que termine na extensão da imagem -->
+    <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <!-- Tags alternativas (Fallback para garantir) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pronto-Socorro da Madrugada">
+    <meta name="twitter:description" content="Faça este teste rápido e traga a lucidez de volta.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "react": "https://esm.sh/react@18.2.0",
+            "react-dom": "https://esm.sh/react-dom@18.2.0",
+            "lucide-react": "https://esm.sh/lucide-react@0.344.0",
+            "clsx": "https://esm.sh/clsx@2.1.0",
+            "tailwind-merge": "https://esm.sh/tailwind-merge@2.2.1"
+        }
+    }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out forwards; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-transparent font-sans text-slate-900 antialiased">
+    <div id="root"></div>
+
+    <script type="text/babel" data-type="module">
+        import React, { useState, useEffect } from 'react';
+        import ReactDOM from 'react-dom';
+        import { 
+            Brain, ShieldAlert, ArrowRight, ArrowLeft,
+            CheckCircle2, AlertTriangle, Activity, Siren,
+            MessageSquareWarning, EyeOff, RefreshCw, Wind
+        } from 'lucide-react';
+        import { clsx } from 'clsx';
+        import { twMerge } from 'tailwind-merge';
+
+        function cn(...inputs) {
+            return twMerge(clsx(inputs));
+        }
+
+        const PROTOCOL_QUESTIONS = [
+            {
+                id: 'q1',
+                icon: <Activity size={24} className="text-slate-700" />,
+                title: "O Choque de Realidade",
+                question: "O que essa pessoa REALMENTE faz por você no dia a dia hoje?",
+                subtext: "Não pense em promessas ou no passado. Foque nas atitudes reais de agora.",
+                options: [
+                    { text: "Me apego ao que a pessoa fazia no começo ou ao que prometeu fazer.", score: 0 },
+                    { text: "Faz o mínimo, mas eu me agarro aos raros momentos bons.", score: 1 },
+                    { text: "Sendo brutalmente honesto(a): quase nada de concreto.", score: 2 }
+                ]
+            },
+            {
+                id: 'q2',
+                icon: <EyeOff size={24} className="text-slate-700" />,
+                title: "A Escolha Consciente",
+                question: "Se você conhecesse essa pessoa hoje, sabendo TUDO que sabe agora, a escolheria novamente?",
+                subtext: "A névoa emocional começa a se dissipar aqui.",
+                options: [
+                    { text: "Sim, porque eu ainda acredito que a pessoa pode mudar.", score: 0 },
+                    { text: "Talvez, mas eu tentaria agir diferente para não sofrer tanto.", score: 1 },
+                    { text: "De jeito nenhum. Eu não passaria por tudo isso de novo.", score: 2 }
+                ]
+            },
+            {
+                id: 'q3',
+                icon: <AlertTriangle size={24} className="text-slate-700" />,
+                title: "A Balança do Esforço",
+                question: "Sobre ceder e ajustar limites na relação: como isso funcionava?",
+                subtext: "Quando o esforço é só de um lado, não é amor, é apego.",
+                options: [
+                    { text: "Eu cedia o tempo todo e ajustava meus limites; a pessoa quase nunca.", score: 0 },
+                    { text: "Era desequilibrado, mas eu achava que meu amor compensaria pelos dois.", score: 1 },
+                    { text: "Eu percebo claramente que o esforço era praticamente unilateral.", score: 2 }
+                ]
+            },
+            {
+                id: 'q4',
+                icon: <Brain size={24} className="text-slate-700" />,
+                title: "A Ilusão da Escassez",
+                question: "O que você sente que recebe dessa relação que NÃO poderia encontrar em outro lugar?",
+                subtext: "Quando o cérebro percebe que algo é substituível, ele para de se agarrar.",
+                options: [
+                    { text: "Sinto que nunca mais vou encontrar essa conexão única com ninguém.", score: 0 },
+                    { text: "Sei que existem outras pessoas, mas eu só queria que fosse com ela.", score: 1 },
+                    { text: "Racionalmente, sei que posso encontrar paz e respeito em mim ou em outra pessoa.", score: 2 }
+                ]
+            },
+            {
+                id: 'q5',
+                icon: <ShieldAlert size={24} className="text-slate-700" />,
+                title: "O Custo de Ser",
+                question: "Quem você se tornou ao lado dessa pessoa durante as crises?",
+                subtext: "Quando você se diminui, seu sistema nervoso adoece para se proteger.",
+                options: [
+                    { text: "Alguém menor, ansioso(a), inseguro(a) e que duvida de si mesmo(a).", score: 0 },
+                    { text: "Perdi um pouco da minha essência, mas achava que era o preço de amar.", score: 1 },
+                    { text: "Alguém que foi sugado(a). Eu só quero minha paz de volta.", score: 2 }
+                ]
+            },
+            {
+                id: 'q6',
+                icon: <MessageSquareWarning size={24} className="text-slate-700" />,
+                title: "O Conselho Final",
+                question: "Se alguém que você ama muito estivesse vivendo exatamente essa relação, o que diria?",
+                subtext: "A lógica corta o que a emoção insiste em justificar.",
+                options: [
+                    { text: "Diria para ter um pouco mais de paciência e tentar consertar as coisas.", score: 0 },
+                    { text: "Diria para impor limites firmes, mas tentar manter a relação.", score: 1 },
+                    { text: "Diria para abrir os olhos, valorizar a própria paz e ir embora agora mesmo.", score: 2 }
+                ]
+            }
+        ];
+
+        // Lógica de Diagnóstico
+        const getDiagnosis = (score) => {
+            if (score <= 4) return {
+                color: 'red',
+                title: 'Alerta Máximo: Abstinência Emocional',
+                icon: <Siren size={48} className="text-rose-600 animate-pulse" />,
+                bg: 'bg-rose-50',
+                border: 'border-rose-200',
+                headerBg: 'bg-rose-600',
+                textColor: 'text-rose-900',
+                message: 'Seu cérebro está em plena crise de abstinência. Você está romantizando migalhas e criando desculpas para atitudes que machucam. A pessoa idealizada que você procura não existe na realidade. Aja contra os seus impulsos agora: não mande mensagem. A dor desse momento é o único caminho para a sua cura.'
+            };
+            if (score <= 8) return {
+                color: 'yellow',
+                title: 'Atenção: Guerra Fria Mental',
+                icon: <AlertTriangle size={48} className="text-amber-600" />,
+                bg: 'bg-amber-50',
+                border: 'border-amber-200',
+                headerBg: 'bg-amber-500',
+                textColor: 'text-amber-900',
+                message: 'Sua mente está dividida. Racionalmente você já percebeu que a relação é tóxica ou insuficiente, mas emocionalmente ainda busca desculpas para não soltar. Pare de tentar salvar o que está te ferindo. Você já sabe a verdade, agora só precisa de coragem para aceitá-la.'
+            };
+            return {
+                color: 'green',
+                title: 'Lucidez: A Ilusão Quebrou',
+                icon: <CheckCircle2 size={48} className="text-emerald-600" />,
+                bg: 'bg-emerald-50',
+                border: 'border-emerald-200',
+                headerBg: 'bg-emerald-600',
+                textColor: 'text-emerald-900',
+                message: 'Você já tem clareza. Você não sente falta da pessoa real, sente falta apenas da ideia e das expectativas. A lógica cortou a sua emoção. Mantenha-se firme, seu cérebro já entendeu que ceder seria um retrocesso terrível. Respire fundo e siga em frente.'
+            };
+        };
+
+        const BreathingExercise = () => {
+            const [isActive, setIsActive] = useState(false);
+            const [phase, setPhase] = useState('Inspire');
+            const [timeLeft, setTimeLeft] = useState(4);
+
+            useEffect(() => {
+                if (!isActive) return;
+                let timer = 0;
+                const interval = setInterval(() => {
+                    timer++;
+                    let currentCycle = timer % 19;
+                    if (currentCycle === 0) currentCycle = 19;
+
+                    if (currentCycle <= 4) {
+                        setPhase('Inspire');
+                        setTimeLeft(5 - currentCycle);
+                    } else if (currentCycle <= 11) {
+                        setPhase('Segure');
+                        setTimeLeft(12 - currentCycle);
+                    } else {
+                        setPhase('Solte');
+                        setTimeLeft(20 - currentCycle);
+                    }
+                }, 1000);
+                return () => clearInterval(interval);
+            }, [isActive]);
+
+            if (!isActive) {
+                return (
+                    <div className="bg-rose-100/50 p-5 rounded-2xl border border-rose-200 space-y-3 text-left animate-fade-in">
+                        <h3 className="font-bold text-rose-900 text-sm flex items-center gap-2">
+                            <Wind size={18} /> Taquicardia? Ansiedade Alta?
+                        </h3>
+                        <p className="text-xs text-rose-800 leading-relaxed">
+                            O seu corpo está em modo de luta ou fuga. Use esta técnica de aterramento (4-7-8) para baixar seus batimentos cardíacos agora.
+                        </p>
+                        <button 
+                            onClick={() => setIsActive(true)}
+                            className="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-bold transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
+                        >
+                            Iniciar Exercício de Respiração
+                        </button>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col items-center justify-center space-y-8 overflow-hidden relative shadow-inner animate-fade-in">
+                    <h3 className="text-slate-300 font-bold text-xs uppercase tracking-widest z-10">Aterramento 4-7-8</h3>
+                    
+                    <div className="relative w-32 h-32 flex items-center justify-center z-10 my-4">
+                        <div className={cn(
+                            "absolute w-full h-full rounded-full bg-rose-500/20 blur-md",
+                            phase === 'Inspire' ? 'scale-125 transition-transform duration-[4000ms] ease-out' :
+                            phase === 'Segure' ? 'scale-125 transition-transform duration-700' :
+                            'scale-75 transition-transform duration-[8000ms] ease-in-out'
+                        )}></div>
+                        <div className={cn(
+                            "absolute w-24 h-24 rounded-full border-2 border-rose-500 flex items-center justify-center bg-slate-900 shadow-[0_0_15px_rgba(244,63,94,0.3)]",
+                            phase === 'Inspire' ? 'scale-125 transition-transform duration-[4000ms] ease-out' :
+                            phase === 'Segure' ? 'scale-125 transition-transform duration-700' :
+                            'scale-75 transition-transform duration-[8000ms] ease-in-out'
+                        )}>
+                            <div className="text-center">
+                                <div className="text-rose-400 text-[10px] font-bold uppercase tracking-widest">{phase}</div>
+                                <div className="text-white text-3xl font-black">{timeLeft}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onClick={() => setIsActive(false)} className="text-slate-400 hover:text-white text-xs underline underline-offset-4 z-10 transition-colors">
+                        Encerrar exercício
+                    </button>
+                </div>
+            );
+        };
+
+        function App() {
+            const [view, setView] = useState('intro'); // intro, protocol, result
+            const [currentQ, setCurrentQ] = useState(0);
+            const [answers, setAnswers] = useState(Array(PROTOCOL_QUESTIONS.length).fill(null));
+
+            const handleAnswer = (optionIndex) => {
+                const newAnswers = [...answers];
+                newAnswers[currentQ] = optionIndex;
+                setAnswers(newAnswers);
+            };
+
+            const nextQuestion = () => {
+                if (currentQ < PROTOCOL_QUESTIONS.length - 1) {
+                    setCurrentQ(currentQ + 1);
+                } else {
+                    setView('result');
+                }
+            };
+
+            const prevQuestion = () => {
+                if (currentQ > 0) setCurrentQ(currentQ - 1);
+            };
+
+            const calculateScore = () => {
+                return answers.reduce((total, answerIndex, qIndex) => {
+                    return total + PROTOCOL_QUESTIONS[qIndex].options[answerIndex].score;
+                }, 0);
+            };
+
+            const resetApp = () => {
+                setAnswers(Array(PROTOCOL_QUESTIONS.length).fill(null));
+                setCurrentQ(0);
+                setView('intro');
+            };
+
+            // --- TELAS ---
+
+            const renderIntro = () => (
+                <div className="animate-fade-in flex flex-col items-center text-center space-y-6 py-6">
+                    <div className="w-20 h-20 bg-slate-900 rounded-2xl shadow-lg flex items-center justify-center text-white mb-2 transform rotate-3">
+                        <Brain size={40} />
+                    </div>
+                    <div className="space-y-2">
+                        <h1 className="text-2xl font-black tracking-tight text-slate-900 uppercase">
+                            Pronto-Socorro da Madrugada
+                        </h1>
+                        <p className="text-slate-500 font-bold text-sm tracking-widest uppercase">
+                            Teste de Desromantização
+                        </p>
+                    </div>
+                    
+                    <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl text-left space-y-3 shadow-inner">
+                        <p className="text-slate-600 text-sm leading-relaxed">
+                            <strong className="text-slate-900">O amor é também um processo cognitivo.</strong> E a sua dor atual se sustenta pela <em>atenção seletiva</em> às lembranças boas.
+                        </p>
+                        <p className="text-slate-600 text-sm leading-relaxed">
+                            Responda a estas 6 perguntas rápidas para forçar seu cérebro a confrontar a realidade e quebrar a ilusão. O diagnóstico sairá em 1 minuto.
+                        </p>
+                    </div>
+
+                    <button 
+                        onClick={() => setView('protocol')}
+                        className="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold shadow-xl shadow-slate-300 transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
+                    >
+                        Iniciar Protocolo
+                        <ArrowRight size={18} />
+                    </button>
+                </div>
+            );
+
+            const renderProtocol = () => {
+                const q = PROTOCOL_QUESTIONS[currentQ];
+                const progress = ((currentQ + 1) / PROTOCOL_QUESTIONS.length) * 100;
+                const hasAnswered = answers[currentQ] !== null;
+
+                return (
+                    <div key={currentQ} className="animate-slide-in space-y-6 py-2">
+                        {/* Progress Bar */}
+                        <div className="space-y-2">
+                            <div className="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                <span>Análise de Padrão</span>
+                                <span>{currentQ + 1} de {PROTOCOL_QUESTIONS.length}</span>
+                            </div>
+                            <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                                <div 
+                                    className="h-full bg-slate-900 transition-all duration-500 ease-out"
+                                    style={{ width: `${progress}%` }}
+                                />
+                            </div>
+                        </div>
+
+                        {/* Question */}
+                        <div className="space-y-2 pb-2">
+                            <div className="flex items-center gap-2 mb-3">
+                                {q.icon}
+                                <span className="font-bold uppercase tracking-widest text-xs text-slate-500">{q.title}</span>
+                            </div>
+                            <h2 className="text-xl font-black text-slate-900 leading-tight">
+                                {q.question}
+                            </h2>
+                            <p className="text-slate-500 text-sm font-medium">
+                                {q.subtext}
+                            </p>
+                        </div>
+
+                        {/* Options */}
+                        <div className="space-y-3">
+                            {q.options.map((opt, idx) => {
+                                const isSelected = answers[currentQ] === idx;
+                                return (
+                                    <button
+                                        key={idx}
+                                        onClick={() => handleAnswer(idx)}
+                                        className={cn(
+                                            "w-full text-left p-4 rounded-xl border-2 transition-all duration-200 flex items-start gap-3",
+                                            isSelected 
+                                                ? "border-slate-900 bg-slate-50 shadow-md transform scale-[1.01]" 
+                                                : "border-slate-100 bg-white hover:border-slate-300 hover:bg-slate-50"
+                                        )}
+                                    >
+                                        <div className={cn(
+                                            "w-5 h-5 rounded-full border-2 flex-shrink-0 mt-0.5 flex items-center justify-center transition-colors",
+                                            isSelected ? "border-slate-900" : "border-slate-300"
+                                        )}>
+                                            {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-slate-900"></div>}
+                                        </div>
+                                        <span className={cn(
+                                            "text-sm font-medium leading-relaxed",
+                                            isSelected ? "text-slate-900" : "text-slate-600"
+                                        )}>
+                                            {opt.text}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Controls */}
+                        <div className="flex gap-3 pt-4">
+                            {currentQ > 0 && (
+                                <button 
+                                    onClick={prevQuestion}
+                                    className="p-4 rounded-xl border-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+                                >
+                                    <ArrowLeft size={20} />
+                                </button>
+                            )}
+                            <button 
+                                disabled={!hasAnswered}
+                                onClick={nextQuestion}
+                                className={cn(
+                                    "flex-1 py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2",
+                                    hasAnswered 
+                                        ? "bg-slate-900 text-white shadow-lg shadow-slate-200 hover:scale-[1.02] active:scale-95" 
+                                        : "bg-slate-100 text-slate-300 cursor-not-allowed"
+                                )}
+                            >
+                                {currentQ === PROTOCOL_QUESTIONS.length - 1 ? "Ver Diagnóstico" : "Continuar"}
+                                {currentQ !== PROTOCOL_QUESTIONS.length - 1 && <ArrowRight size={18} />}
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+
+            const renderResult = () => {
+                const score = calculateScore();
+                const diagnosis = getDiagnosis(score);
+
+                return (
+                    <div className="animate-fade-in space-y-6">
+                        <div className={cn("p-6 rounded-2xl border-2 text-center space-y-4 shadow-sm", diagnosis.bg, diagnosis.border)}>
+                            <div className="flex justify-center mb-2">
+                                {diagnosis.icon}
+                            </div>
+                            <h2 className={cn("text-2xl font-black leading-tight", diagnosis.textColor)}>
+                                {diagnosis.title}
+                            </h2>
+                            <div className="h-px w-full bg-black/10 my-4"></div>
+                            <p className={cn("text-sm leading-relaxed font-medium text-left", diagnosis.textColor)}>
+                                {diagnosis.message}
+                            </p>
+                        </div>
+
+                        {diagnosis.color === 'red' && <BreathingExercise />}
+
+                        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">A Regra Científica</h3>
+                            <p className="text-sm text-slate-600 leading-relaxed">
+                                "Nós não nos apaixonamos pelas pessoas como elas são, mas pela imagem que construímos delas. Quando a realidade bate, a química perde a força."
+                            </p>
+                        </div>
+
+                        <button 
+                            onClick={resetApp}
+                            className="w-full py-4 text-slate-500 font-bold hover:text-slate-900 transition-colors flex items-center justify-center gap-2"
+                        >
+                            <RefreshCw size={18} /> Refazer em outro momento
+                        </button>
+                    </div>
+                );
+            };
+
+            // Determina a cor do top bar no resultado
+            const topBarColor = view === 'result' ? getDiagnosis(calculateScore()).headerBg : 'bg-slate-900';
+
+            return (
+                <div className="max-w-md mx-auto bg-white sm:rounded-[2rem] rounded-2xl shadow-xl border border-slate-100 overflow-hidden my-4">
+                    {/* Header Top Bar dinâmico */}
+                    <div className={cn("h-2 w-full transition-colors duration-500", topBarColor)}></div>
+                    
+                    <div className="p-6 sm:p-8">
+                        {view === 'intro' && renderIntro()}
+                        {view === 'protocol' && renderProtocol()}
+                        {view === 'result' && renderResult()}
+                    </div>
+
+                    <div className="px-8 pb-6 text-center bg-slate-50 pt-4 border-t border-slate-100">
+                        <p className="text-[10px] text-slate-400 font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-2">
+                            <Brain size={12} /> Ferramenta de Contenção Emocional
+                        </p>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
